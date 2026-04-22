@@ -199,7 +199,8 @@ private:
    }
 
    Node* copy(Node *node, Node *parent) {
-       if (node == nil || node == nullptr) return nil;
+       // Check if node is nil by checking if data is nullptr
+       if (node == nullptr || node->data == nullptr) return nil;
        Node *newNode = new Node(*(node->data), parent);
        newNode->color = node->color;
        newNode->left = copy(node->left, newNode);
